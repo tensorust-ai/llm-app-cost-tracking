@@ -143,6 +143,15 @@ class handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def do_GET(self) -> None:
+        if not self.path.startswith("/api/"):
+            page = (os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "index.html"))
+            data = open(page, "rb").read()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         cfg = config()
         self._send(200, {"model": cfg["model"], "provider": cfg["provider"], "llm_key_set": bool(cfg["llm_key"]),
                          "shared_budget": bool(cfg["budget_key"]), "daily_cap_usd": cfg["daily_cap_usd"]})

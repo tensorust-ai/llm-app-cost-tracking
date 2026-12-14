@@ -6,6 +6,8 @@ A minimal LLM endpoint where every call is priced before it is sent, refused if 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/tensorust-ai/llm-app-cost-tracking)
 [![gpt-4o-mini price](https://img.shields.io/endpoint?url=https%3A%2F%2Ftools.tensorust.com%2Fbadge%2Fllm%2Fgpt-4o-mini.json)](https://tools.tensorust.com/llm-cost?q=gpt-4o-mini&utm_source=template-llm-app)
 
+Live demo (dry run, no provider key set): https://llm-app-demo.tensorust.com
+
 ## What it does
 
 `POST /api/chat` with `{"prompt": "...", "user": "alice"}`:

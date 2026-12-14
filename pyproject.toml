@@ -1,0 +1,8 @@
+[project]
+name = "llm-app-cost-tracking"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["llm-prices>=1.10"]
+
+[tool.vercel]
+entrypoint = "api.chat:handler"
