@@ -1,0 +1,9 @@
+{
+  "name": "LLM app with cost tracking",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -r requirements.txt -r requirements-dev.txt && python -m pytest -q",
+  "secrets": {
+    "OPENAI_API_KEY": { "description": "Your OpenAI (or OpenAI-compatible) API key. Without it every call is a priced dry run." },
+    "TENSORUST_BUDGET_API_KEY": { "description": "Optional. One spend cap shared by every process: https://budget.tensorust.com/?channel=codespaces&utm_source=template-llm-app" }
+  }
+}
